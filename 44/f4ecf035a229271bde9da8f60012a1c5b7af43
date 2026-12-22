@@ -1,0 +1,104 @@
+.gitignore
+  h_1909362aa969e6 1-18
+01-embedding-deneyi/EmbeddingDeneyi.csproj
+  h_1909362aa969e6 1-10
+01-embedding-deneyi/Program.cs
+  h_1909362aa969e6 1-92
+02-pgvector/PgvectorDeneyi.csproj
+  h_1909362aa969e6 1-15
+02-pgvector/Program.cs
+  h_1909362aa969e6 1-169
+03-veri-yukleme/Program.cs
+  h_1909362aa969e6 1-149
+03-veri-yukleme/VeriYukleme.csproj
+  h_1909362aa969e6 1-14
+04-olcum/Olcum.csproj
+  h_1909362aa969e6 1-14
+04-olcum/Program.cs
+  h_1909362aa969e6 1-127
+05-normalizasyon/Normalizasyon.csproj
+  h_1909362aa969e6 1-14
+05-normalizasyon/Program.cs
+  h_1909362aa969e6 1-120
+06-hybrid/Hybrid.csproj
+  h_1909362aa969e6 1-14
+06-hybrid/Program.cs
+  h_1909362aa969e6 1-47
+07-rag/Program.cs
+  h_1909362aa969e6 1-134
+07-rag/Rag.csproj
+  h_1909362aa969e6 1-14
+08-demo/Demo.csproj
+  h_1909362aa969e6 1-13
+08-demo/Program.cs
+  h_1909362aa969e6 1-49
+08-demo/Properties/launchSettings.json
+  h_1909362aa969e6 1-23
+08-demo/appsettings.Development.json
+  h_1909362aa969e6 1-8
+08-demo/appsettings.json
+  h_1909362aa969e6 1-9
+08-demo/wwwroot/index.html
+  h_1909362aa969e6 1-189
+Ortak/Altyapi.cs
+  h_1909362aa969e6 1-53
+Ortak/Arama.cs
+  h_1909362aa969e6 1-90
+Ortak/Degerlendirici.cs
+  h_1909362aa969e6 1-81
+Ortak/Llm.cs
+  h_1909362aa969e6 1-43
+Ortak/Modeller.cs
+  h_1909362aa969e6 1-55
+Ortak/RagPoc.Ortak.csproj
+  h_1909362aa969e6 1-14
+README.md
+  h_1909362aa969e6 1-83
+data/cv-parca-1.json
+  h_1909362aa969e6 1-52
+data/cv-parca-2.json
+  h_1909362aa969e6 1-52
+data/cv-parca-3.json
+  h_1909362aa969e6 1-52
+data/cv-parca-4.json
+  h_1909362aa969e6 1-52
+data/degerlendirmeler.jsonl
+  h_1909362aa969e6 1-217
+data/ilanlar.json
+  h_1909362aa969e6 1-102
+data/ozetler.jsonl
+  h_1909362aa969e6 1-220
+docker-compose.yml
+  h_1909362aa969e6 1-28
+nuget.config
+  h_1909362aa969e6 1-8
+sonuclar/baseline.json
+  h_1909362aa969e6 1-19
+sonuclar/bm25.json
+  h_1909362aa969e6 1-19
+sonuclar/cv-ozet.json
+  h_1909362aa969e6 1-19
+sonuclar/cv-ve-ilan-ozet.json
+  h_1909362aa969e6 1-19
+sonuclar/ham+bm25.json
+  h_1909362aa969e6 1-19
+sonuclar/ham+ozet+bm25.json
+  h_1909362aa969e6 1-19
+sonuclar/ham+ozet.json
+  h_1909362aa969e6 1-19
+sonuclar/ozet+bm25.json
+  h_1909362aa969e6 1-19
+sonuclar/tsrank.json
+  h_1909362aa969e6 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44f4ecf035a229271bde9da8f60012a1c5b7af43",
+  "prompts": {},
+  "humans": {
+    "h_1909362aa969e6": {
+      "author": "Cansu Daban <35026238+cansudaban@users.noreply.github.com>"
+    }
+  }
+}
