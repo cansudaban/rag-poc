@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İlan-CV eşleştirme (RAG PoC)</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --zemin: light-dark(#f4f6f5, #141917); --yuzey: light-dark(#ffffff, #1d2421); --cizgi: light-dark(#d9dfdc, #333d39);
+  --metin: light-dark(#18211d, #e7ece9); --soluk: light-dark(#5a6761, #9daaa4); --vurgu: light-dark(#0b6b57, #5fc9ae);
+  --iyi: light-dark(#17703a, #74cf94); --orta: light-dark(#8a5a00, #e2b45a); --kotu: light-dark(#a8322a, #f09a92);
+  --isaret: light-dark(#d5f0e2, #24503f);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--zemin); color: var(--metin); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+.duzen { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav { border-right: 1px solid var(--cizgi); padding: 20px 12px; height: 100vh; position: sticky; top: 0; overflow-y: auto; }
+nav h1 { font-size: 16px; margin: 0 8px 12px; }
+nav button { display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 8px; border-radius: 6px; cursor: pointer; }
+nav button:hover { background: var(--yuzey); }
+nav button[aria-current=true] { background: var(--yuzey); box-shadow: inset 0 0 0 1px var(--vurgu); }
+nav small, .soluk { color: var(--soluk); font-size: 13px; }
+nav small { display: block; }
+#ilanSec { display: none; }
+main { padding: 28px 32px 60px; max-width: 980px; }
+h2 { font-size: 24px; line-height: 1.25; margin: 0 0 4px; text-wrap: balance; }
+.ilan-metin { max-width: 70ch; }
+.arac { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin: 24px 0 8px; padding-top: 18px; border-top: 1px solid var(--cizgi); }
+.secim { display: inline-flex; border: 1px solid var(--cizgi); border-radius: 6px; overflow: hidden; }
+.secim button { border: 0; background: var(--yuzey); color: inherit; font: inherit; padding: 6px 14px; cursor: pointer; }
+.secim button[aria-pressed=true] { background: var(--vurgu); color: var(--zemin); }
+label { cursor: pointer; }
+h3 { font-size: 15px; margin: 26px 0 8px; }
+article { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+.ust { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ust strong { font-size: 16px; }
+.karar { font-weight: 600; margin-left: auto; }
+.uygun { color: var(--iyi); } .kismen { color: var(--orta); } .uygun_degil, .hata { color: var(--kotu); }
+article p { margin: 6px 0; max-width: 75ch; }
+.uyari { color: var(--orta); }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--vurgu); }
+mark { background: var(--isaret); color: inherit; padding: 1px 2px; border-radius: 3px; }
+.canli { border: 1px solid var(--cizgi); background: none; color: inherit; font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer; margin-top: 8px; }
+.canli:hover:enabled { border-color: var(--vurgu); }
+.canli:disabled { cursor: wait; color: var(--soluk); }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+@media (max-width: 800px) {
+  .duzen { display: block; }
+  nav { height: auto; position: static; border: 0; padding: 16px 16px 0; }
+  nav h1 { margin: 0 0 8px; }
+  #ilanListe { display: none; }
+  #ilanSec { display: block; width: 100%; font: inherit; padding: 8px; }
+  main { padding: 20px 16px 40px; }
+  .karar { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="duzen">
+  <nav aria-label="İlanlar">
+    <h1>İlanlar</h1>
+    <div id="ilanListe"></div>
+    <select id="ilanSec" aria-label="İlan seç"></select>
+  </nav>
+  <main>
+    <h2 id="baslik"></h2>
+    <div class="soluk" id="sart"></div>
+    <p class="ilan-metin" id="ilanMetin"></p>
+    <div class="arac">
+      <div class="secim" role="group" aria-label="Sıralama">
+        <button id="modLlm" aria-pressed="true">LLM kararı</button>
+        <button id="modArama" aria-pressed="false">Yalnız arama</button>
+      </div>
+      <label><input type="checkbox" id="dogruGoster"> Doğru cevabı göster</label>
+    </div>
+    <p class="soluk" id="ozet" aria-live="polite"></p>
+    <div id="sonuc"></div>
+    <p class="soluk">Veriler sentetiktir. Kararlar yapay zekâ önerisidir, son kararı insan verir.</p>
+  </main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const KARAR = { uygun: 'Uygun', kismen: 'Kısmen uygun', uygun_degil: 'Uygun değil', hata: 'Değerlendirilemedi' };
+const ESLESME = { ayni: '✓ aynı meslek', yakin: '~ yakın meslek', farkli: '✗ başka meslek' };
+let ilanlar = [], adaylar = [], secili = null, mod = 'llm';
+
+function el(etiket, ozellik = {}, ...cocuk) {
+  const e = Object.assign(document.createElement(etiket), ozellik);
+  e.append(...cocuk.filter(c => c != null));
+  return e;
+}
+
+// Doğrulanmış alıntıyı CV içinde işaretler. Sunucu gibi, noktalama farkını yok sayar.
+function cvMetni(metin, k) {
+  const p = el('p');
+  const kelimeler = k?.kanitGercek ? k.kanit.match(/[\p{L}\p{Nd}#+]+/gu) : null;
+  const m = kelimeler && metin.match(new RegExp(kelimeler.map(x => x.replace(/\+/g, '\\+')).join('[^\\p{L}\\p{Nd}#+]+'), 'iu'));
+  if (m) p.append(metin.slice(0, m.index), el('mark', {}, m[0]), metin.slice(m.index + m[0].length));
+  else p.append(metin);
+  return p;
+}
+
+function kart(a) {
+  const k = a.karar;
+  const llm = mod === 'llm';
+  const dugme = el('button', { className: 'canli', disabled: !!a.bekliyor, onclick: () => canli(a) },
+    a.bekliyor ? 'LLM CV\'yi okuyor…' : 'Canlı değerlendir');
+  return el('article', {},
+    el('div', { className: 'ust' },
+      el('strong', {}, llm && k?.meslek ? k.meslek : a.kod),
+      el('span', { className: 'soluk' }, `${llm && k?.meslek ? a.kod + ', ' : ''}${a.sehir}, ${a.deneyimYili} yıl, aramada ${a.sira}. sırada`),
+      $('dogruGoster').checked ? el('span', { className: { ayni: 'uygun', yakin: 'kismen', farkli: 'uygun_degil' }[a.eslesme] }, `${ESLESME[a.eslesme]} (${a.gercekRol})`) : null,
+      llm && k ? el('span', { className: 'karar ' + k.karar }, KARAR[k.karar] + (a.canliMi ? ' (canlı)' : '')) : null),
+    llm && k && k.karar !== 'hata' ? el('p', {}, k.gerekce) : null,
+    llm && k && k.karar !== 'hata' && !k.kanitGercek ? el('p', { className: 'uyari' }, '⚠ LLM\'in alıntısı CV\'de birebir bulunamadı, o yüzden gösterilmiyor.') : null,
+    llm && k?.kanitGercek ? el('p', { className: 'soluk' }, `CV'den: "${k.kanit}"`) : null,
+    a.hata ? el('p', { className: 'uygun_degil', role: 'alert' }, a.hata) : null,
+    el('details', { open: !!a.acik, ontoggle: e => { a.acik = e.target.open; } },
+      el('summary', {}, 'CV metni ve arama sırası'),
+      cvMetni(a.metin, llm ? k : null),
+      el('p', { className: 'soluk' }, `Ham CV vektöründe ${a.hamSira}., özet vektöründe ${a.ozetSira}. sırada`)),
+    llm ? dugme : null);
+}
+
+function ciz() {
+  $('modLlm').setAttribute('aria-pressed', mod === 'llm');
+  $('modArama').setAttribute('aria-pressed', mod === 'arama');
+  const say = x => adaylar.filter(a => a.karar?.karar === x).length;
+  $('ozet').textContent = mod === 'arama'
+    ? `Vektör araması ${adaylar.length} aday getirdi. Uygun olmayanları ayırt etmiyor, yalnızca benzerliğe göre sıralıyor.`
+    : `LLM ${adaylar.length} adayı okudu: ${say('uygun')} uygun, ${say('kismen')} kısmen uygun, ${say('uygun_degil')} uygun değil.`;
+  if (mod === 'arama') return $('sonuc').replaceChildren(...adaylar.map(kart));
+  const gruplar = [...Object.keys(KARAR), undefined]
+    .map(x => [x, adaylar.filter(a => a.karar?.karar === x)]).filter(([, g]) => g.length);
+  $('sonuc').replaceChildren(...gruplar.flatMap(([x, g]) => [el('h3', {}, `${KARAR[x] ?? 'Henüz değerlendirilmedi'} (${g.length})`), ...g.map(kart)]));
+}
+
+async function getir(url, secenek) {
+  const y = await fetch(url, secenek);
+  if (!y.ok) throw new Error(`Sunucu ${y.status} döndü`);
+  return y.json();
+}
+
+async function canli(a) {
+  a.bekliyor = true; a.hata = null; ciz();
+  try {
+    a.karar = await getir(`/api/ilanlar/${a.ilan}/adaylar/${a.kod}/degerlendir`, { method: 'POST' });
+    a.canliMi = true;
+  } catch { a.hata = 'Değerlendirme yapılamadı. Ollama konteynerinin çalıştığını kontrol edip tekrar dene.'; }
+  a.bekliyor = false; ciz();
+}
+
+async function sec(kod) {
+  secili = ilanlar.find(i => i.kod === kod) ?? ilanlar[0];
+  history.replaceState(null, '', '#' + secili.kod);
+  $('baslik').textContent = secili.baslik;
+  $('sart').textContent = `${secili.sehir ?? 'Uzaktan'}, en az ${secili.minDeneyim} yıl deneyim`;
+  $('ilanMetin').textContent = secili.metin;
+  $('ilanSec').value = secili.kod;
+  for (const b of $('ilanListe').children) b.setAttribute('aria-current', b.dataset.kod === secili.kod);
+  const istenen = secili.kod;
+  $('sonuc').replaceChildren(); $('ozet').textContent = 'Adaylar aranıyor…';
+  try {
+    const liste = await getir(`/api/ilanlar/${istenen}/adaylar`);
+    if (secili.kod !== istenen) return; // bu sırada başka ilan seçildi
+    adaylar = liste.map(a => ({ ...a, ilan: istenen })); ciz();
+  } catch { if (secili.kod === istenen) $('ozet').textContent = 'Adaylar getirilemedi. PostgreSQL konteynerinin çalıştığını kontrol et.'; }
+}
+
+$('modLlm').onclick = () => { mod = 'llm'; ciz(); };
+$('modArama').onclick = () => { mod = 'arama'; ciz(); };
+$('dogruGoster').onchange = ciz;
+$('ilanSec').onchange = e => sec(e.target.value);
+onhashchange = () => { if (ilanlar.length) sec(location.hash.slice(1)); };
+
+getir('/api/ilanlar').then(l => {
+  ilanlar = l;
+  $('ilanListe').append(...l.map(i => {
+    const b = el('button', { onclick: () => { sec(i.kod); scrollTo(0, 0); } }, i.baslik, el('small', {}, `${i.sehir ?? 'Uzaktan'}, ${i.minDeneyim}+ yıl`));
+    b.dataset.kod = i.kod; return b;
+  }));
+  $('ilanSec').append(...l.map(i => el('option', { value: i.kod }, `${i.baslik} (${i.sehir ?? 'Uzaktan'})`)));
+  sec(location.hash.slice(1));
+}).catch(() => { $('ozet').textContent = 'İlanlar yüklenemedi. Sunucunun çalıştığını kontrol et.'; });
+</script>
+</body>
+</html>

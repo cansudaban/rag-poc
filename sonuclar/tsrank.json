@@ -1,0 +1,19 @@
+{
+  "Etiket": "tsrank",
+  "Tarih": "2026-12-22T11:23:54.9349247+03:00",
+  "FRecall5": 0.7308333333333333,
+  "FRecall10": 0.7932142857142856,
+  "FMrr": 0.9305555555555556,
+  "SRecall10": 0.7249999999999999,
+  "SRPrecision": 0.584375,
+  "SMrr": 1,
+  "ZorVakaIlk16": {
+    "normal": 0.7359550561797753,
+    "ingilizce": 0.35,
+    "kariyer-degisikligi": 0.9,
+    "gurultulu": 0.5,
+    "es-anlam": 0.125,
+    "kisa": 0.2,
+    "yakin-rol": 0.8333333333333334
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Etiket": "ham\u002Bozet\u002Bbm25",
+  "Tarih": "2026-12-22T11:23:57.7166931+03:00",
+  "FRecall5": 0.8299999999999998,
+  "FRecall10": 0.8798809523809524,
+  "FMrr": 0.975,
+  "SRecall10": 0.875,
+  "SRPrecision": 0.740625,
+  "SMrr": 1,
+  "ZorVakaIlk16": {
+    "ingilizce": 0.6,
+    "normal": 0.8539325842696629,
+    "kariyer-degisikligi": 0.9,
+    "gurultulu": 0.5,
+    "kisa": 0.65,
+    "es-anlam": 0.375,
+    "yakin-rol": 0.8333333333333334
+  }
+}

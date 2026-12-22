@@ -1,0 +1,28 @@
+services:
+  # Lokal embedding (ve istenirse LLM) modeli. Veri makineden çıkmaz.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ragpoc-ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: 4   # toplu özetleme için
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  # PostgreSQL + pgvector eklentisi: vektörleri saklayıp benzerlik araması yapacağız.
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: ragpoc-postgres
+    environment:
+      POSTGRES_USER: ragpoc
+      POSTGRES_PASSWORD: ragpoc_local_dev
+      POSTGRES_DB: ragpoc
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  ollama-data:
+  pg-data:

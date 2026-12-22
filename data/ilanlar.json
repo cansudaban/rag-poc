@@ -1,0 +1,102 @@
+[
+  {
+    "kod": "I01", "rol": "dotnet-backend", "yakin_roller": ["java-backend"], "sehir": "İstanbul", "min_deneyim": 5,
+    "baslik": "Kıdemli .NET Backend Geliştirici",
+    "metin": "E-ticaret platformumuzun mikroservis mimarisinde görev alacak kıdemli .NET backend geliştirici arıyoruz. C# ve .NET 8 ile RESTful API geliştirme, Entity Framework Core ve SQL Server konusunda derin deneyim bekliyoruz. Kafka veya RabbitMQ gibi mesaj kuyruklarıyla çalışmış, Docker ve Kubernetes ortamlarına aşina olmanız tercih sebebidir. Kod incelemesi yapacak ve takımdaki genç arkadaşlara mentorluk edeceksiniz."
+  },
+  {
+    "kod": "I02", "rol": "dotnet-backend", "yakin_roller": ["java-backend"], "sehir": "Ankara", "min_deneyim": 1,
+    "baslik": "Junior C# Yazılım Geliştirici",
+    "metin": "Kamu projelerinde çalışan ekibimize C# ile geliştirme yapacak junior yazılım geliştirici arıyoruz. ASP.NET Core MVC veya Web API ile temel düzeyde proje geliştirmiş olmak, SQL sorgu yazabilmek ve nesne yönelimli programlama prensiplerini bilmek beklenmektedir. Öğrenmeye açık, takım çalışmasına yatkın adaylar için mentorluk programımız mevcuttur."
+  },
+  {
+    "kod": "I03", "rol": "java-backend", "yakin_roller": ["dotnet-backend"], "sehir": "İstanbul", "min_deneyim": 4,
+    "baslik": "Java Backend Developer",
+    "metin": "Bankacılık ürünlerimizi geliştiren ekibimize Java ve Spring Boot ile yüksek trafikli servisler geliştirecek backend developer arıyoruz. Spring Cloud, JPA/Hibernate, Oracle veya PostgreSQL deneyimi, birim ve entegrasyon testi yazma alışkanlığı bekliyoruz. Ödeme sistemleri veya finans sektörü deneyimi artıdır."
+  },
+  {
+    "kod": "I04", "rol": "java-backend", "yakin_roller": ["dotnet-backend"], "sehir": "İzmir", "min_deneyim": 2,
+    "baslik": "Java Yazılım Uzmanı",
+    "metin": "Lojistik yazılımlarımızı geliştiren İzmir ofisimize Java yazılım uzmanı arıyoruz. Spring Boot ile REST servisleri geliştirme, Maven/Gradle, Git ve SQL bilgisi gereklidir. Mikroservis mimarisi ve CI/CD süreçlerine ilgi duyan adayları bekliyoruz."
+  },
+  {
+    "kod": "I05", "rol": "frontend", "yakin_roller": ["mobil"], "sehir": "İstanbul", "min_deneyim": 3,
+    "baslik": "Frontend Developer (React)",
+    "metin": "Milyonlarca kullanıcıya hizmet veren web uygulamamız için React ve TypeScript ile arayüz geliştirecek frontend developer arıyoruz. Redux veya benzeri state yönetimi, responsive tasarım, web performansı ve erişilebilirlik konularında deneyim bekliyoruz. Tasarım ekibiyle yakın çalışıp Figma tasarımlarını piksel hassasiyetinde koda dökeceksiniz."
+  },
+  {
+    "kod": "I06", "rol": "frontend", "yakin_roller": ["mobil"], "sehir": null, "min_deneyim": 1,
+    "baslik": "Uzaktan Çalışma - Angular Geliştirici",
+    "metin": "Tamamen uzaktan çalışacak Angular geliştirici arıyoruz. Angular, TypeScript, RxJS, HTML ve CSS ile kurumsal panel ekranları geliştireceksiniz. REST API entegrasyonu yapmış, Git kullanmayı bilen ve kendi zamanını yönetebilen adaylar tercih edilecektir."
+  },
+  {
+    "kod": "I07", "rol": "mobil", "yakin_roller": ["frontend"], "sehir": "İstanbul", "min_deneyim": 3,
+    "baslik": "iOS / Android Mobil Uygulama Geliştirici",
+    "metin": "Mobil bankacılık uygulamamızı geliştirecek mobil geliştirici arıyoruz. Swift ile iOS veya Kotlin ile Android native geliştirme deneyimi, App Store ve Google Play yayın süreçlerine hakimiyet bekliyoruz. Flutter veya React Native bilgisi artıdır."
+  },
+  {
+    "kod": "I08", "rol": "mobil", "yakin_roller": ["frontend"], "sehir": "Ankara", "min_deneyim": 1,
+    "baslik": "Flutter Developer",
+    "metin": "Startup ekibimize Flutter ve Dart ile çapraz platform mobil uygulama geliştirecek developer arıyoruz. Firebase, REST API entegrasyonu ve state management (Bloc, Provider) konularında deneyim bekliyoruz. Mağazada yayında uygulaması olan adaylar öne çıkacaktır."
+  },
+  {
+    "kod": "I09", "rol": "veri-bilimi", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 3,
+    "baslik": "Veri Bilimci",
+    "metin": "Müşteri davranışlarını modelleyecek veri bilimci arıyoruz. Python, pandas, scikit-learn ile makine öğrenmesi modelleri geliştirme, istatistiksel analiz ve A/B testi tasarımı konularında deneyim bekliyoruz. Modelleri canlıya almış, SQL ile büyük veri setlerinde çalışmış olmak gereklidir."
+  },
+  {
+    "kod": "I10", "rol": "veri-bilimi", "yakin_roller": [], "sehir": "Ankara", "min_deneyim": 0,
+    "baslik": "Yeni Mezun Veri Analisti",
+    "metin": "Veriyle karar almayı seven yeni mezun veri analisti arıyoruz. Python veya R ile veri temizleme ve görselleştirme, SQL sorguları ve temel istatistik bilgisi bekliyoruz. Power BI veya Tableau ile rapor hazırlamış olmak tercih sebebidir."
+  },
+  {
+    "kod": "I11", "rol": "devops", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 4,
+    "baslik": "DevOps Mühendisi",
+    "metin": "Altyapı ekibimize Kubernetes ve bulut ortamlarını yönetecek DevOps mühendisi arıyoruz. Docker, Kubernetes, Terraform, CI/CD hatları (GitLab CI, Azure DevOps veya Jenkins) ve AWS ya da Azure deneyimi bekliyoruz. Prometheus/Grafana ile izleme ve alarm kurgusu yapmış olmanız beklenir."
+  },
+  {
+    "kod": "I12", "rol": "devops", "yakin_roller": [], "sehir": "Kocaeli", "min_deneyim": 2,
+    "baslik": "Sistem ve Altyapı Uzmanı",
+    "metin": "Üretim tesisimizin sunucu ve ağ altyapısından sorumlu olacak sistem uzmanı arıyoruz. Linux ve Windows Server yönetimi, sanallaştırma (VMware), yedekleme ve temel betik yazma (Bash, PowerShell) bilgisi gereklidir. Otomasyon araçlarına ilgi duyan adayları tercih ediyoruz."
+  },
+  {
+    "kod": "I13", "rol": "muhasebe", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 5,
+    "baslik": "Muhasebe Şefi",
+    "metin": "Şirketimizin genel muhasebe süreçlerini yönetecek muhasebe şefi arıyoruz. Ay sonu kapanışları, KDV ve muhtasar beyannameleri, e-fatura ve e-defter süreçleri, bağımsız denetim hazırlıkları konularında deneyim bekliyoruz. SAP veya Logo kullanmış, ekip yönetmiş adaylar tercih edilecektir."
+  },
+  {
+    "kod": "I14", "rol": "muhasebe", "yakin_roller": [], "sehir": "Bursa", "min_deneyim": 1,
+    "baslik": "Ön Muhasebe Elemanı",
+    "metin": "Bursa'daki ofisimizde ön muhasebe işlemlerini yürütecek eleman arıyoruz. Fatura kesimi, cari hesap takibi, banka mutabakatları ve kasa işlemleri yapılacaktır. Logo veya Mikro programlarını kullanabilen, Excel bilgisi iyi adaylar bekliyoruz."
+  },
+  {
+    "kod": "I15", "rol": "satis-magaza", "yakin_roller": [], "sehir": "İzmir", "min_deneyim": 0,
+    "baslik": "Mağaza Satış Danışmanı",
+    "metin": "Hazır giyim mağazamızda müşterilerimizi karşılayacak, ürün önerilerinde bulunacak satış danışmanı arıyoruz. Güler yüzlü, iletişimi güçlü, vardiyalı çalışmaya uygun adaylar bekliyoruz. Perakende deneyimi tercih sebebidir, deneyimsiz adaylara eğitim verilecektir."
+  },
+  {
+    "kod": "I16", "rol": "satis-magaza", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 5,
+    "baslik": "Mağaza Müdürü",
+    "metin": "İstanbul'daki mağazamızın satış hedeflerinden, ekip yönetiminden ve stok süreçlerinden sorumlu olacak mağaza müdürü arıyoruz. Perakendede en az beş yıl deneyim, ekip yönetimi, ciro ve KPI takibi, görsel düzenleme ve müşteri memnuniyeti konularında başarılı geçmiş bekliyoruz."
+  },
+  {
+    "kod": "I17", "rol": "insan-kaynaklari", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 3,
+    "baslik": "İnsan Kaynakları Uzmanı (İşe Alım)",
+    "metin": "Teknoloji ekiplerimiz için işe alım süreçlerini uçtan uca yönetecek İK uzmanı arıyoruz. Aday kaynak bulma, yetkinlik bazlı mülakat, teklif süreci ve işveren markası çalışmalarında deneyim bekliyoruz. Teknik pozisyonlara alım yapmış olmak artıdır."
+  },
+  {
+    "kod": "I18", "rol": "insan-kaynaklari", "yakin_roller": [], "sehir": "Kocaeli", "min_deneyim": 2,
+    "baslik": "Bordro ve Özlük İşleri Uzmanı",
+    "metin": "Fabrikamızın bordro ve personel özlük süreçlerini yürütecek uzman arıyoruz. Aylık bordro hesaplama, SGK bildirgeleri, izin ve fazla mesai takibi, iş hukuku mevzuatı konusunda bilgi sahibi olmanız gerekmektedir. Netsis veya benzeri bordro programı deneyimi beklenir."
+  },
+  {
+    "kod": "I19", "rol": "lojistik-depo", "yakin_roller": [], "sehir": "Kocaeli", "min_deneyim": 3,
+    "baslik": "Depo Sorumlusu",
+    "metin": "Dağıtım merkezimizin mal kabul, stoklama ve sevkiyat operasyonlarını yönetecek depo sorumlusu arıyoruz. Depo yönetim sistemleri (WMS), stok sayımı, forklift operatörü ekibi yönetimi ve iş güvenliği konularında deneyim bekliyoruz."
+  },
+  {
+    "kod": "I20", "rol": "lojistik-depo", "yakin_roller": [], "sehir": "İstanbul", "min_deneyim": 2,
+    "baslik": "Lojistik ve Sevkiyat Planlama Uzmanı",
+    "metin": "Yurt içi sevkiyatlarımızın rota ve araç planlamasını yapacak lojistik uzmanı arıyoruz. Taşıma firmalarıyla iletişim, sevkiyat maliyet takibi, ERP üzerinden irsaliye ve sipariş takibi konularında deneyim, Excel'e hakimiyet bekliyoruz."
+  }
+]

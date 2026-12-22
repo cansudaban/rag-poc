@@ -1,0 +1,18 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Yerel ayar ve gizli bilgiler
+.env
+.env.*
+appsettings.Local.json
+
+# Günlükler
+*.log

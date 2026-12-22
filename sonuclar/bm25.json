@@ -1,0 +1,19 @@
+{
+  "Etiket": "bm25",
+  "Tarih": "2026-12-22T11:23:54.6085861+03:00",
+  "FRecall5": 0.7491666666666666,
+  "FRecall10": 0.8473809523809523,
+  "FMrr": 0.95,
+  "SRecall10": 0.7449999999999999,
+  "SRPrecision": 0.603125,
+  "SMrr": 1,
+  "ZorVakaIlk16": {
+    "normal": 0.7303370786516854,
+    "ingilizce": 0.375,
+    "kariyer-degisikligi": 0.9,
+    "gurultulu": 0.4,
+    "kisa": 0.55,
+    "es-anlam": 0.125,
+    "yakin-rol": 0.8333333333333334
+  }
+}
